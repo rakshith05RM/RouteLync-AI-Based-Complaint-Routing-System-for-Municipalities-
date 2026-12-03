@@ -133,8 +133,10 @@ else:
             "CONN_MAX_AGE": 60,
             "OPTIONS": {
                 "charset": "utf8mb4",
-                # Strict mode rejects silently truncated/invalid data (data integrity).
                 "init_command": "SET sql_mode='STRICT_TRANS_TABLES'",
+                "ssl": {
+                    "ca": str(BASE_DIR / "isrgrootx1.pem"),
+                },
             },
         }
     }
