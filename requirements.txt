@@ -1,11 +1,10 @@
+
 # --- Web framework ---
 Django>=5.2,<5.3
 python-dotenv>=1.0
 
-# --- Database driver (MySQL) ---
-# Preferred. On Windows, if installation fails, comment this out and use PyMySQL below.
-mysqlclient>=2.2
-# PyMySQL>=1.1     # fallback driver; see routelync/__init__.py note
+# --- Database driver (MySQL / TiDB) ---
+PyMySQL>=1.1
 
 # --- Images (validated uploads; used from Phase 4) ---
 Pillow>=10.0
@@ -16,7 +15,11 @@ pandas>=2.1
 numpy>=1.26
 nltk>=3.8
 joblib>=1.3
+
+# --- AI assistant ---
 ollama>=0.5,<1
 httpx>=0.27,<1
+
+# --- Production deployment ---
 gunicorn>=23.0
 whitenoise>=6.8
