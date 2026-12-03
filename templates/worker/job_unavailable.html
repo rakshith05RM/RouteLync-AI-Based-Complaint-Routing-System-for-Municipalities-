@@ -1,0 +1,17 @@
+{% extends "base_app.html" %}
+{% block title %}Job unavailable{% endblock %}
+{% block content %}
+  <div class="rp-page-head">
+    <div>
+      <p class="rp-eyebrow">Field work</p>
+      <h1 class="rp-title">Job unavailable</h1>
+      <p class="rp-sub">This job is not in your active assignments. It may have been closed, completed, or reassigned.</p>
+    </div>
+  </div>
+  <section class="rp-card rp-empty">
+    <div class="rp-empty-ic"><i class="ic ic-wrench" aria-hidden="true"></i></div>
+    <p class="rp-empty-title">Check your current assignments</p>
+    <p class="text-secondary mb-3">If you think you should still be working on it, contact your department officer.</p>
+    <a class="btn btn-rp" href="{% url 'worker:dashboard' %}"><i class="ic ic-arrow-left" aria-hidden="true"></i> Return to my work</a>
+  </section>
+{% endblock %}

@@ -1,0 +1,84 @@
+<button class="assistant-launcher" id="assistantLauncher" type="button" data-bs-toggle="offcanvas"
+  data-bs-target="#assistantPanel" aria-controls="assistantPanel" aria-label="Open RouteLync assistant">
+  <span class="assistant-launcher-mark" aria-hidden="true">{% include "partials/brand_mark.html" %}</span>
+  <span class="assistant-launcher-tooltip">RouteLync assistant</span>
+</button>
+
+<section class="offcanvas offcanvas-end assistant-panel" tabindex="-1" id="assistantPanel"
+  aria-labelledby="assistantTitle" data-chat-url="{% url 'assistant:chat' %}"
+  data-bs-backdrop="false" data-bs-scroll="true"
+  data-welcome-key="{{ request.user.pk }}:{{ request.session.session_key|default:''|escape }}">
+
+  <div class="assistant-top-glow"></div>
+
+  <header class="assistant-header">
+    <div class="assistant-avatar assistant-brand-avatar" aria-hidden="true">
+      {% include "partials/brand_mark.html" %}
+    </div>
+    <div class="assistant-heading">
+      <div class="d-flex align-items-center gap-2">
+        <h2 id="assistantTitle"><span class="assistant-brand-route">Route</span><span class="assistant-brand-lync">Lync</span> AI</h2>
+        <span class="assistant-verified-badge" title="Your municipal reporting companion">Copilot</span>
+      </div>
+      <p class="assistant-status-text"><span class="assistant-live-dot"></span> Here to help · Reports, locations & updates</p>
+    </div>
+    <button class="btn-close" type="button" data-bs-dismiss="offcanvas" aria-label="Close assistant"></button>
+  </header>
+
+  <div class="assistant-messages" id="assistantMessages" role="log" aria-live="polite" aria-relevant="additions">
+    <!-- Welcome Card -->
+    <div class="assistant-welcome-card" id="assistantWelcomeCard">
+      <div class="assistant-welcome-greeting">
+        <span class="assistant-welcome-icon" aria-hidden="true">👋</span>
+        <div>
+          <h3>Welcome{% if request.user.first_name %}, {{ request.user.first_name }}{% endif %}!</h3>
+          <p>Tell me what’s happening and I’ll help route your report, fix form issues, or find the latest update.</p>
+        </div>
+      </div>
+
+      <div class="assistant-chips-grid" id="assistantChipsGrid" aria-label="Quick action questions">
+        <button type="button" class="assistant-chip" data-prompt="What is the status of my complaints?">
+          <span class="assistant-chip-icon">📋</span>
+          <span>Check complaint status</span>
+        </button>
+        <button type="button" class="assistant-chip" data-prompt="There is a pothole on my street that needs repair">
+          <span class="assistant-chip-icon">🚨</span>
+          <span>Report a problem</span>
+        </button>
+        <button type="button" class="assistant-chip" data-prompt="Can you help make my complaint description clearer?">
+          <span class="assistant-chip-icon">✨</span>
+          <span>Help improve my report</span>
+        </button>
+        <button type="button" class="assistant-chip" data-prompt="Who handles water leaks?">
+          <span class="assistant-chip-icon">🚰</span>
+          <span>Who handles water leaks?</span>
+        </button>
+        <button type="button" class="assistant-chip" data-prompt="What area does RouteLync cover?">
+          <span class="assistant-chip-icon">🗺️</span>
+          <span>Service area coverage</span>
+        </button>
+        <button type="button" class="assistant-chip" data-prompt="How long does resolution take?">
+          <span class="assistant-chip-icon">⏱️</span>
+          <span>Resolution SLA timelines</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <p class="assistant-error" id="assistantError" role="alert" hidden></p>
+
+  <form class="assistant-form" id="assistantForm">
+    {% csrf_token %}
+    <label class="visually-hidden" for="assistantInput">Your message</label>
+    <div class="assistant-input-wrapper">
+      <textarea class="form-control assistant-input" id="assistantInput" name="message" maxlength="500" rows="1"
+        placeholder="Ask anything or describe an issue..." required></textarea>
+      <button class="btn assistant-send" id="assistantSend" type="submit" aria-label="Send message">
+        <span class="ic ic-arrow-right" aria-hidden="true"></span>
+      </button>
+    </div>
+  </form>
+  <div class="assistant-footer-meta">
+    <span>🔒 Powered by RouteLync AI · Official Municipal Routing</span>
+  </div>
+</section>
